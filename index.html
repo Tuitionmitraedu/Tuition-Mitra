@@ -12,13 +12,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TutorDesk" />
 
-  <!-- Inline SVG Favicon (Forest Green #0F4C3A & Warm Gold #F59E0B Graduation Cap Badge) -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C3A'/%3E%3Crect x='10' y='10' width='44' height='44' rx='11' fill='%23F59E0B'/%3E%3Cpath d='M32 20L16 28l16 8 16-8-16-8zm-10 11.5V39c0 2.8 4.5 5 10 5s10-2.2 10-5v-7.5l-10 5-10-5z' fill='%230F4C3A'/%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Playfair Display, Inter, Noto Sans Bengali -->
+  <!-- Google Fonts: Playfair Display, Inter, Hind Siliguri (Bengali) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,7 +27,7 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FBF8F3',
+            cream: '#F7F4EE',
             forest: {
               DEFAULT: '#0F4C3A',
               dark: '#0A3629',
@@ -39,13 +39,13 @@
               dark: '#D97706',
               soft: '#FEF3C7'
             },
-            warmborder: '#E8E2D9',
+            warmborder: '#E6DFD3',
             ink: '#1C2421',
             muted: '#66706C'
           },
           fontFamily: {
-            serif: ['"Playfair Display"', '"Noto Sans Bengali"', 'Georgia', 'serif'],
-            sans: ['Inter', '"Noto Sans Bengali"', 'system-ui', 'sans-serif']
+            serif: ['"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Hind Siliguri"', 'system-ui', 'sans-serif']
           },
           boxShadow: {
             card: '0 2px 10px rgba(15, 76, 58, 0.04)',
@@ -61,13 +61,13 @@
 
   <style>
     body {
-      background-color: #F3EFE8;
+      background-color: #EFECE5;
       color: #1C2421;
-      font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+      font-family: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .font-editorial {
-      font-family: 'Playfair Display', 'Noto Sans Bengali', Georgia, serif;
+      font-family: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -80,7 +80,7 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-gold/30">
 
-  <!-- Mobile-first App Shell (max-w-md centered on desktop, full-bleed on mobile) -->
+  <!-- Mobile-first App Shell -->
   <div id="app" class="min-h-screen mx-auto w-full max-w-md bg-cream md:shadow-2xl md:border-x md:border-warmborder relative flex flex-col">
     <!-- Rendered dynamically -->
   </div>
@@ -92,11 +92,11 @@
   <div id="toast-root" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     /*************************************************************************
-     * 1. FIREBASE INITIALIZATION
+     * 1. FIREBASE INITIALIZATION (v10.12.2)
      *************************************************************************/
     const firebaseConfig = {
       apiKey: "AIzaSyBB0QPfGdDYYpB8pyR0NwzVJhnMgp2o-iI",
@@ -109,7 +109,11 @@
 
     const firebaseApp = initializeApp(firebaseConfig);
     const firestore = getFirestore(firebaseApp);
-    const APP_DOC_REF = doc(firestore, "tutordesk", "appState");
+    const APP_DOC_REF = doc(firestore, "tutordesk", "state");
+
+    // Strict Admin Credentials
+    const ADMIN_ID = "Admin765";
+    const ADMIN_PASS = "369512abcd";
 
     /*************************************************************************
      * 2. BILINGUAL DICTIONARY (EN | বাংলা)
@@ -119,8 +123,8 @@
         appName: 'TutorDesk',
         cloudLive: 'Cloud Live',
         cloudSyncing: 'Syncing...',
-        cloudError: 'Offline / Rules Error',
-        cloudRulesHint: 'Cloud sync is blocked or offline. In Firebase Console → Firestore → Rules, allow read, write on /tutordesk/{document=**} and click Publish.',
+        cloudOffline: 'Offline',
+        cloudRulesHint: 'Offline or Firestore rules blocked. Ensure /tutordesk/{document=**} allows read, write in Firebase Console.',
         signIn: 'Sign in',
         signInSub: 'Pick your account type, then enter your ID and password.',
         studentParent: 'Student / Parent',
@@ -132,14 +136,11 @@
         studentId: 'Student ID',
         tutorId: 'Tutor ID',
         adminId: 'Admin ID',
+        enterId: 'Enter your ID',
         password: 'Password',
         enterPassword: 'Enter your password',
         signInAs: 'Sign in as',
         signOut: 'Sign out',
-        quickDemo: 'Quick Demo Logins',
-        quickDemoHint: 'One-tap fill & sign in to explore every portal',
-        resetDemo: 'Reset Demo Data',
-        demoResetSuccess: 'Demo data restored & synced to cloud!',
         invalidCreds: 'Invalid ID or password. Please check and try again.',
         accountPaused: 'This account is currently paused.',
 
@@ -166,7 +167,7 @@
         tutorsSub: 'Each tutor signs in with their own ID and password and sees only their own students.',
         addTutor: 'Add tutor',
         noTutorsYet: 'No tutor logins yet',
-        noTutorsSub: 'Add a tutor with an ID and password.',
+        noTutorsSub: 'Add a tutor with an ID and password. Each tutor then adds their students.',
         addFirstTutor: 'Add first tutor',
         addTutorLogin: 'Add tutor login',
         editTutorLogin: 'Edit tutor login',
@@ -183,7 +184,8 @@
         delete: 'Delete',
         edit: 'Edit',
         confirmDelete: 'Confirm Delete',
-        confirmDeleteTutor: 'Are you sure you want to delete this tutor and their records?',
+        confirmDeleteTutor: 'Are you sure you want to delete this tutor and all their records?',
+        confirmDeleteStudent: 'Are you sure you want to delete this student?',
 
         // Teacher
         dashboard: 'Dashboard',
@@ -191,9 +193,9 @@
         exams: 'Exams',
         more: 'More',
         welcomeBack: 'Welcome back',
-        myStudents: 'My Students',
+        totalStudents: 'Total Students',
         todaysAttendance: "Today's Attendance",
-        feesCollectedDue: 'Fees Collected / Due',
+        monthlyFees: 'Monthly Fees',
         upcomingClasses: 'Upcoming Classes',
         quickActions: 'Quick Actions',
         dailyAttendanceWA: 'Daily Attendance & WA',
@@ -237,8 +239,8 @@
         subject: 'Subject',
         homeworkPlaceholder: 'Topic / Homework details (e.g., Ex 4.2 Q1–Q5)',
         whatsapp: 'WhatsApp',
-        saveToCloud: 'Save to Cloud',
-        attendanceSaved: 'Attendance & homework saved to cloud!',
+        saveAttendance: 'Save Attendance',
+        attendanceSaved: 'Attendance & homework saved!',
         waComposerTitle: 'WhatsApp Message',
         messageLanguage: 'Message Language',
         editMessage: 'Edit message before sending',
@@ -252,12 +254,12 @@
 
         // Exams
         addExamMarks: 'Add Exam Marks',
-        examName: 'Exam / Chapter Title',
+        examName: 'Chapter / Exam Name',
         examPlaceholder: 'e.g., Quadratic Equations Test',
         fullMarks: 'Full Marks',
         enterMarks: 'Enter Marks',
         noExamsYet: 'No exams recorded yet.',
-        marksSaved: 'Exam marks saved to cloud!',
+        marksSaved: 'Exam marks saved!',
 
         // Fees
         fees: 'Fees',
@@ -266,6 +268,7 @@
         saveClassFees: 'Save Class Fees',
         classFeesSaved: 'Class fees saved!',
         feeCollection: 'Monthly Fee Tracker',
+        collected: 'Collected',
         recordPayment: 'Record Fee Payment',
         amount: 'Amount (₹)',
         paymentDate: 'Payment Date',
@@ -274,6 +277,7 @@
         upi: 'UPI',
         feeUpdated: 'Fee status updated!',
         sendReceipt: 'Receipt',
+        sendReminder: 'Remind',
 
         // Schedule
         schedule: 'Schedule',
@@ -298,6 +302,8 @@
         performance: 'Performance',
         classRank: 'Class Rank',
         currentMonthFee: 'This Month Fee',
+        latestHomework: 'Latest Homework',
+        noHomeworkYet: 'No homework assigned yet.',
         attendanceTracker: 'Attendance Tracker',
         attendanceAndHwLog: 'Attendance & Homework Log',
         performanceTracker: 'Performance Tracker',
@@ -321,8 +327,8 @@
         appName: 'TutorDesk',
         cloudLive: 'ক্লাউড লাইভ',
         cloudSyncing: 'সিঙ্ক হচ্ছে...',
-        cloudError: 'অফলাইন / রুলস ত্রুটি',
-        cloudRulesHint: 'ক্লাউড সিঙ্ক ব্লক বা অফলাইন আছে। Firebase Console → Firestore → Rules-এ /tutordesk/{document=**} এর জন্য allow read, write সেট করে Publish করুন।',
+        cloudOffline: 'অফলাইন',
+        cloudRulesHint: 'অফলাইন বা ফায়ারস্টোর রুলস ব্লক আছে। Firebase Console-এ /tutordesk/{document=**} এর জন্য read, write চালু করুন।',
         signIn: 'সাইন ইন করুন',
         signInSub: 'আপনার অ্যাকাউন্টের ধরন বেছে নিন, তারপর আইডি ও পাসওয়ার্ড দিন।',
         studentParent: 'ছাত্র / অভিভাবক',
@@ -334,14 +340,11 @@
         studentId: 'ছাত্র আইডি',
         tutorId: 'শিক্ষক আইডি',
         adminId: 'অ্যাডমিন আইডি',
+        enterId: 'আপনার আইডি লিখুন',
         password: 'পাসওয়ার্ড',
         enterPassword: 'আপনার পাসওয়ার্ড লিখুন',
         signInAs: 'সাইন ইন করুন:',
         signOut: 'সাইন আউট',
-        quickDemo: 'কুইক ডেমো লগইন',
-        quickDemoHint: 'যেকোনো পোর্টাল পরীক্ষা করতে এক ট্যাপে লগইন করুন',
-        resetDemo: 'ডেমো ডেটা রিসেট করুন',
-        demoResetSuccess: 'ডেমো ডেটা রিসেট ও ক্লাউডে সিঙ্ক হয়েছে!',
         invalidCreds: 'ভুল আইডি বা পাসওয়ার্ড। আবার চেষ্টা করুন।',
         accountPaused: 'এই অ্যাকাউন্টটি বর্তমানে স্থগিত আছে।',
 
@@ -386,6 +389,7 @@
         edit: 'সম্পাদনা',
         confirmDelete: 'মুছে ফেলা নিশ্চিত করুন',
         confirmDeleteTutor: 'আপনি কি নিশ্চিত যে এই শিক্ষক এবং তাঁর সকল তথ্য মুছে ফেলবেন?',
+        confirmDeleteStudent: 'আপনি কি নিশ্চিত যে এই ছাত্রের তথ্য মুছে ফেলবেন?',
 
         // Teacher
         dashboard: 'ড্যাশবোর্ড',
@@ -393,9 +397,9 @@
         exams: 'পরীক্ষা',
         more: 'আরও',
         welcomeBack: 'স্বাগতম',
-        myStudents: 'আমার ছাত্র',
+        totalStudents: 'মোট ছাত্র',
         todaysAttendance: 'আজকের উপস্থিতি',
-        feesCollectedDue: 'ফি আদায় / বকেয়া',
+        monthlyFees: 'মাসিক ফি আদায়',
         upcomingClasses: 'আসন্ন ক্লাস',
         quickActions: 'দ্রুত অপশন',
         dailyAttendanceWA: 'দৈনিক উপস্থিতি ও WA',
@@ -439,8 +443,8 @@
         subject: 'বিষয়',
         homeworkPlaceholder: 'হোমওয়ার্ক / টপিক (যেমন: অনুশীলনী ৪.২)',
         whatsapp: 'হোয়াটসঅ্যাপ',
-        saveToCloud: 'ক্লাউডে সংরক্ষণ করুন',
-        attendanceSaved: 'উপস্থিতি ও হোমওয়ার্ক ক্লাউডে সংরক্ষিত হয়েছে!',
+        saveAttendance: 'উপস্থিতি সংরক্ষণ করুন',
+        attendanceSaved: 'উপস্থিতি ও হোমওয়ার্ক সংরক্ষিত হয়েছে!',
         waComposerTitle: 'হোয়াটসঅ্যাপ বার্তা',
         messageLanguage: 'বার্তার ভাষা',
         editMessage: 'পাঠানোর আগে বার্তা সম্পাদনা করুন',
@@ -454,12 +458,12 @@
 
         // Exams
         addExamMarks: 'পরীক্ষার নম্বর যোগ',
-        examName: 'পরীক্ষা / অধ্যায়ের নাম',
+        examName: 'অধ্যায় / পরীক্ষার নাম',
         examPlaceholder: 'যেমন: দ্বিঘাত সমীকরণ টেস্ট',
         fullMarks: 'পূর্ণমান',
         enterMarks: 'নম্বর লিখুন',
         noExamsYet: 'এখনো কোনো পরীক্ষার নম্বর যুক্ত হয়নি।',
-        marksSaved: 'পরীক্ষার নম্বর ক্লাউডে সংরক্ষিত হয়েছে!',
+        marksSaved: 'পরীক্ষার নম্বর সংরক্ষিত হয়েছে!',
 
         // Fees
         fees: 'ফি',
@@ -468,6 +472,7 @@
         saveClassFees: 'শ্রেণি ফি সংরক্ষণ',
         classFeesSaved: 'শ্রেণিভিত্তিক ফি সংরক্ষিত হয়েছে!',
         feeCollection: 'মাসিক ফি ট্র্যাকার',
+        collected: 'আদায়',
         recordPayment: 'ফি পরিশোধ রেকর্ড করুন',
         amount: 'পরিমাণ (₹)',
         paymentDate: 'তারিখ',
@@ -476,6 +481,7 @@
         upi: 'ইউপিআই (UPI)',
         feeUpdated: 'ফি স্ট্যাটাস আপডেট হয়েছে!',
         sendReceipt: 'রসিদ',
+        sendReminder: 'রিমাইন্ডার',
 
         // Schedule
         schedule: 'রুটিন',
@@ -500,6 +506,8 @@
         performance: 'ফলাফল',
         classRank: 'শ্রেণিতে স্থান',
         currentMonthFee: 'এই মাসের ফি',
+        latestHomework: 'সর্বশেষ হোমওয়ার্ক',
+        noHomeworkYet: 'এখনো কোনো হোমওয়ার্ক দেওয়া হয়নি।',
         attendanceTracker: 'উপস্থিতি ট্র্যাকার',
         attendanceAndHwLog: 'উপস্থিতি ও হোমওয়ার্ক লগ',
         performanceTracker: 'ফলাফল ট্র্যাকার',
@@ -532,12 +540,12 @@
       'Geography': 'ভূগোল'
     };
     const CLASSES = ['6', '7', '8', '9', '10', '11', '12'];
-    const CACHE_KEY = 'tutordesk_cache_v2';
-    const LANG_KEY = 'tutordesk_lang_v2';
-    const SESSION_KEY = 'tutordesk_session_v2';
+    const CACHE_KEY = 'tutordesk_prod_cache_v1';
+    const LANG_KEY = 'tutordesk_lang_v3';
+    const SESSION_KEY = 'tutordesk_session_v3';
 
     /*************************************************************************
-     * 3. DATE HELPERS & DEMO DATA
+     * 3. DATE HELPERS & CLEAN EMPTY PRODUCTION STATE
      *************************************************************************/
     function getTodayISO() {
       const d = new Date();
@@ -549,186 +557,48 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    function getPrevMonthISO(offset = 1) {
-      const d = new Date();
-      d.setMonth(d.getMonth() - offset);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
     function formatMonthName(ym, curLang) {
       const [y, m] = ym.split('-').map(Number);
       const date = new Date(y, m - 1, 1);
       return date.toLocaleDateString(curLang === 'bn' ? 'bn-IN' : 'en-IN', { month: 'long', year: 'numeric' });
     }
 
-    function createDemoData() {
-      const curMonth = getCurrentMonthISO();
-      const prevMonth = getPrevMonthISO(1);
-      const [cy, cm] = curMonth.split('-').map(Number);
-      const todayDay = Math.min(new Date().getDate(), 24);
-
-      const attendance = [];
-      const stuIds = ['stu_ananya', 'stu_sourav', 'stu_rohan'];
-      for (let day = Math.max(1, todayDay - 10); day <= todayDay; day++) {
-        const dt = new Date(cy, cm - 1, day);
-        if (dt.getDay() === 0) continue;
-        const dateStr = `${cy}-${String(cm).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const records = {};
-        stuIds.forEach((sid, idx) => {
-          records[sid] = (day + idx) % 7 === 0 ? 'A' : 'P';
-        });
-        attendance.push({
-          id: `att_${dateStr}`,
-          tutorUid: 'tut_riya',
-          date: dateStr,
-          records,
-          homework: day === todayDay ? {
-            '10': { subject: 'Mathematics', topic: 'Exercise 4.2 Q1–Q5' },
-            '9': { subject: 'Physical Science', topic: 'Force & Motion numericals' }
-          } : {}
-        });
-      }
-
+    function createEmptyProductionState() {
       return {
-        admin: { id: 'admin', password: 'admin123' },
-        tutors: [
-          {
-            uid: 'tut_riya',
-            name: 'Riya Sen',
-            id: 'riya',
-            password: 'riya123',
-            active: true,
-            settings: {
-              tuitionName: 'Mindmap Education',
-              teacherName: 'Riya Ma\'am',
-              defaultMsgLang: 'bn'
-            },
-            classFees: { '6': 500, '7': 600, '8': 700, '9': 800, '10': 1000, '11': 1200, '12': 1500 }
-          }
-        ],
-        students: [
-          {
-            uid: 'stu_ananya',
-            tutorUid: 'tut_riya',
-            name: 'Ananya Das',
-            className: '10',
-            parentName: 'Subir Das',
-            whatsapp: '919830112233',
-            monthlyFee: 1000,
-            loginId: 'ananya',
-            password: '1234',
-            active: true
-          },
-          {
-            uid: 'stu_sourav',
-            tutorUid: 'tut_riya',
-            name: 'Sourav Roy',
-            className: '10',
-            parentName: 'Tapas Roy',
-            whatsapp: '919830223344',
-            monthlyFee: 1000,
-            loginId: 'sourav',
-            password: '1234',
-            active: true
-          },
-          {
-            uid: 'stu_rohan',
-            tutorUid: 'tut_riya',
-            name: 'Rohan Mondal',
-            className: '9',
-            parentName: 'Amit Mondal',
-            whatsapp: '919830445566',
-            monthlyFee: 800,
-            loginId: 'rohan',
-            password: '1234',
-            active: true
-          }
-        ],
-        attendance,
-        exams: [
-          {
-            id: 'ex_1',
-            tutorUid: 'tut_riya',
-            className: '10',
-            subject: 'Mathematics',
-            title: 'Quadratic Equations',
-            date: `${curMonth}-05`,
-            fullMarks: 50,
-            marks: { stu_ananya: 46, stu_sourav: 39 }
-          },
-          {
-            id: 'ex_2',
-            tutorUid: 'tut_riya',
-            className: '10',
-            subject: 'Mathematics',
-            title: 'Trigonometry Basics',
-            date: `${curMonth}-12`,
-            fullMarks: 50,
-            marks: { stu_ananya: 44, stu_sourav: 42 }
-          },
-          {
-            id: 'ex_3',
-            tutorUid: 'tut_riya',
-            className: '10',
-            subject: 'Physical Science',
-            title: 'Light & Optics',
-            date: `${curMonth}-09`,
-            fullMarks: 50,
-            marks: { stu_ananya: 43, stu_sourav: 37 }
-          },
-          {
-            id: 'ex_4',
-            tutorUid: 'tut_riya',
-            className: '10',
-            subject: 'English',
-            title: 'Grammar & Writing',
-            date: `${curMonth}-15`,
-            fullMarks: 50,
-            marks: { stu_ananya: 47, stu_sourav: 40 }
-          },
-          {
-            id: 'ex_5',
-            tutorUid: 'tut_riya',
-            className: '9',
-            subject: 'Mathematics',
-            title: 'Polynomials Test',
-            date: `${curMonth}-10`,
-            fullMarks: 50,
-            marks: { stu_rohan: 44 }
-          }
-        ],
-        fees: [
-          { id: 'f_1', tutorUid: 'tut_riya', studentUid: 'stu_ananya', month: prevMonth, amount: 1000, status: 'paid', paidDate: `${prevMonth}-05`, mode: 'UPI' },
-          { id: 'f_2', tutorUid: 'tut_riya', studentUid: 'stu_ananya', month: curMonth, amount: 1000, status: 'paid', paidDate: `${curMonth}-04`, mode: 'UPI' },
-          { id: 'f_3', tutorUid: 'tut_riya', studentUid: 'stu_sourav', month: prevMonth, amount: 1000, status: 'paid', paidDate: `${prevMonth}-07`, mode: 'Cash' },
-          { id: 'f_4', tutorUid: 'tut_riya', studentUid: 'stu_sourav', month: curMonth, amount: 1000, status: 'due', paidDate: '', mode: '' },
-          { id: 'f_5', tutorUid: 'tut_riya', studentUid: 'stu_rohan', month: prevMonth, amount: 800, status: 'paid', paidDate: `${prevMonth}-06`, mode: 'Cash' },
-          { id: 'f_6', tutorUid: 'tut_riya', studentUid: 'stu_rohan', month: curMonth, amount: 800, status: 'due', paidDate: '', mode: '' }
-        ],
-        schedules: [
-          { id: 'sc_1', tutorUid: 'tut_riya', day: 0, className: '10', subject: 'Mathematics', start: '16:00', end: '17:30' },
-          { id: 'sc_2', tutorUid: 'tut_riya', day: 1, className: '9', subject: 'Mathematics', start: '16:00', end: '17:30' },
-          { id: 'sc_3', tutorUid: 'tut_riya', day: 2, className: '10', subject: 'Physical Science', start: '16:30', end: '18:00' },
-          { id: 'sc_4', tutorUid: 'tut_riya', day: 4, className: '10', subject: 'English', start: '17:00', end: '18:30' },
-          { id: 'sc_5', tutorUid: 'tut_riya', day: 5, className: '9', subject: 'Physical Science', start: '10:00', end: '11:30' }
-        ],
+        tutors: [],
+        students: [],
+        attendance: [],
+        exams: [],
+        fees: [],
+        schedules: [],
         updatedAt: Date.now()
       };
     }
 
+    function normalizeState(data) {
+      return {
+        tutors: Array.isArray(data?.tutors) ? data.tutors : [],
+        students: Array.isArray(data?.students) ? data.students : [],
+        attendance: Array.isArray(data?.attendance) ? data.attendance : [],
+        exams: Array.isArray(data?.exams) ? data.exams : [],
+        fees: Array.isArray(data?.fees) ? data.fees : [],
+        schedules: Array.isArray(data?.schedules) ? data.schedules : [],
+        updatedAt: data?.updatedAt || Date.now()
+      };
+    }
+
     /*************************************************************************
-     * 4. STATE & CLOUD SYNC ENGINE
+     * 4. STATE & REAL-TIME FIRESTORE SYNC
      *************************************************************************/
     let db = loadCachedDB();
     let lang = localStorage.getItem(LANG_KEY) || 'en';
     let session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    let cloudStatus = 'syncing'; // 'live' | 'syncing' | 'error'
+    let cloudStatus = 'syncing'; // 'live' | 'syncing' | 'offline'
     let activeCharts = [];
     let currentWABuilder = null;
 
     const ui = {
       loginRole: 'student',
-      showDemoBox: true,
       adminTab: 'overview',
       tutorTab: 'dashboard',
       tutorMoreTab: 'fees',
@@ -743,6 +613,7 @@
       feeMonth: getCurrentMonthISO(),
       feeClass: 'all',
       studentTab: 'dashboard',
+      stuAttMonth: getCurrentMonthISO(),
       stuPerfChartType: 'bar',
       stuPerfSubject: 'all'
     };
@@ -750,22 +621,20 @@
     function loadCachedDB() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) return normalizeState(JSON.parse(raw));
       } catch (e) {}
-      return createDemoData();
+      return createEmptyProductionState();
     }
 
     function setCloudStatus(status) {
       cloudStatus = status;
       const pill = document.getElementById('cloud-pill');
-      if (pill) pill.outerHTML = renderCloudPill();
+      if (pill) pill.outerHTML = renderCloudPill(pill.dataset.dark === '1');
     }
 
     async function persistDB() {
       db.updatedAt = Date.now();
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify(db));
-      } catch (e) {}
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(db)); } catch (e) {}
 
       setCloudStatus('syncing');
       try {
@@ -773,7 +642,7 @@
         setCloudStatus('live');
       } catch (err) {
         console.error('Firestore write error:', err);
-        setCloudStatus('error');
+        setCloudStatus('offline');
       }
     }
 
@@ -782,31 +651,29 @@
       try {
         const snap = await getDoc(APP_DOC_REF);
         if (!snap.exists()) {
-          db = createDemoData();
+          // Initialize fresh clean empty production state in Firestore
+          db = createEmptyProductionState();
           localStorage.setItem(CACHE_KEY, JSON.stringify(db));
-          await setDoc(APP_DOC_REF, db, { merge: true });
+          await setDoc(APP_DOC_REF, db);
         }
       } catch (err) {
-        console.error('Firestore initial fetch error:', err);
-        setCloudStatus('error');
+        console.error('Firestore initial check error:', err);
+        setCloudStatus('offline');
       }
 
       onSnapshot(
         APP_DOC_REF,
         (docSnap) => {
           if (docSnap.exists()) {
-            const remoteData = docSnap.data();
-            if (remoteData && remoteData.admin && Array.isArray(remoteData.tutors)) {
-              db = remoteData;
-              try { localStorage.setItem(CACHE_KEY, JSON.stringify(db)); } catch (e) {}
-              setCloudStatus('live');
-              render();
-            }
+            db = normalizeState(docSnap.data());
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(db)); } catch (e) {}
+            setCloudStatus('live');
+            render();
           }
         },
         (err) => {
           console.error('Firestore onSnapshot error:', err);
-          setCloudStatus('error');
+          setCloudStatus('offline');
         }
       );
     }
@@ -816,13 +683,8 @@
       else localStorage.removeItem(SESSION_KEY);
     }
 
-    function t(key) {
-      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
-    }
-
-    function tSubject(sub) {
-      return lang === 'bn' ? (SUBJECTS_BN[sub] || sub) : sub;
-    }
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+    function tSubject(sub) { return lang === 'bn' ? (SUBJECTS_BN[sub] || sub) : sub; }
 
     function setLanguage(newLang) {
       lang = newLang;
@@ -887,12 +749,10 @@
       root.innerHTML = '';
     }
 
-    function showCloudErrorInfo() {
-      showToast(t('cloudRulesHint'), 'error');
-    }
+    function showCloudErrorInfo() { showToast(t('cloudRulesHint'), 'error'); }
 
     /*************************************************************************
-     * 5. ICONS & SHARED UI COMPONENTS
+     * 5. ICONS & SHARED HEADER / NAVIGATION
      *************************************************************************/
     const ICONS = {
       cap: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`,
@@ -918,14 +778,14 @@
       if (cloudStatus === 'live') {
         dot = 'bg-emerald-500';
         label = t('cloudLive');
-      } else if (cloudStatus === 'error') {
+      } else if (cloudStatus === 'offline') {
         dot = 'bg-red-500';
-        label = t('cloudError');
+        label = t('cloudOffline');
         cls = 'bg-red-50 text-red-700 border-red-200 cursor-pointer';
-        clickAttr = `onclick="showCloudErrorInfo()" title="${t('cloudRulesHint')}"`;
+        clickAttr = `onclick="showCloudErrorInfo()"`;
       }
       return `
-        <span id="cloud-pill" ${clickAttr} class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-semibold ${cls}">
+        <span id="cloud-pill" data-dark="${darkBg ? '1' : '0'}" ${clickAttr} class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-semibold ${cls}">
           <span class="w-1.5 h-1.5 rounded-full ${dot}"></span>
           <span>${label}</span>
         </span>
@@ -983,18 +843,18 @@
     }
 
     /*************************************************************************
-     * 6. LOGIN PAGE
+     * 6. CLEAN PRODUCTION LOGIN PAGE (NO DEMO CREDENTIALS)
      *************************************************************************/
     function renderLogin() {
       const role = ui.loginRole;
       const idLabel = role === 'admin' ? t('adminId') : (role === 'tutor' ? t('tutorId') : t('studentId'));
-      const idPlaceholder = role === 'admin' ? 'e.g. admin' : (role === 'tutor' ? 'e.g. riya' : 'e.g. ananya');
       const roleName = role === 'admin' ? t('admin') : (role === 'tutor' ? t('tutor') : t('studentParent'));
       const roleHint = role === 'admin' ? t('roleHintAdmin') : (role === 'tutor' ? t('roleHintTutor') : t('roleHintStudent'));
 
       return `
-        <div class="flex-1 flex flex-col pb-8 animate-fade-up">
-          <div class="bg-forest text-white px-5 pt-5 pb-8 rounded-b-[2rem] shadow-md">
+        <div class="flex-1 flex flex-col pb-10 animate-fade-up">
+          <!-- Forest Green Header -->
+          <div class="bg-forest text-white px-5 pt-6 pb-10 rounded-b-[2rem] shadow-md">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-gold text-forest-dark flex items-center justify-center shadow-sm">
@@ -1009,12 +869,14 @@
             </div>
           </div>
 
-          <div class="px-4 -mt-4">
-            <div class="bg-white rounded-2xl border border-warmborder shadow-card p-5">
+          <!-- Sign In Card -->
+          <div class="px-4 -mt-5">
+            <div class="bg-white rounded-2xl border border-warmborder shadow-card p-6">
               <h1 class="font-editorial text-2xl font-bold text-ink">${t('signIn')}</h1>
               <p class="text-xs text-muted mt-1">${t('signInSub')}</p>
 
-              <div class="grid grid-cols-3 gap-1.5 mt-4 p-1 bg-cream rounded-2xl border border-warmborder">
+              <!-- Role Selector -->
+              <div class="grid grid-cols-3 gap-1.5 mt-5 p-1 bg-cream rounded-2xl border border-warmborder">
                 ${[
                   { id: 'student', label: t('studentParent'), icon: ICONS.users },
                   { id: 'tutor', label: t('tutor'), icon: ICONS.cap },
@@ -1030,12 +892,12 @@
                 }).join('')}
               </div>
 
-              <div class="text-xs text-muted mt-2.5 px-1">• ${roleHint}</div>
+              <div class="text-xs text-muted mt-3 px-1">• ${roleHint}</div>
 
-              <form onsubmit="handleLogin(event)" class="mt-4 space-y-3.5">
+              <form onsubmit="handleLogin(event)" class="mt-4 space-y-4">
                 <div>
                   <label class="block text-xs font-semibold text-ink mb-1">${idLabel}</label>
-                  <input id="login-id" type="text" required autocomplete="username" placeholder="${idPlaceholder}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder text-sm focus:outline-none focus:border-forest" />
+                  <input id="login-id" type="text" required autocomplete="username" placeholder="${t('enterId')}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder text-sm focus:outline-none focus:border-forest" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-ink mb-1">${t('password')}</label>
@@ -1052,47 +914,12 @@
                 </button>
               </form>
             </div>
-
-            <!-- Collapsible Quick Demo Logins -->
-            <div class="mt-4 bg-white rounded-2xl border border-warmborder shadow-card overflow-hidden">
-              <button type="button" onclick="toggleDemoBox()" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-cream/50 transition">
-                <div>
-                  <div class="text-xs font-bold text-forest uppercase tracking-wider">${t('quickDemo')}</div>
-                  <div class="text-[11px] text-muted">${t('quickDemoHint')}</div>
-                </div>
-                <span class="text-muted text-xs font-bold">${ui.showDemoBox ? '▲' : '▼'}</span>
-              </button>
-              ${ui.showDemoBox ? `
-                <div class="px-4 pb-4 pt-2 border-t border-warmborder space-y-2.5">
-                  <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="quickDemoLogin('student', 'ananya', '1234')" class="p-2.5 rounded-xl bg-cream hover:bg-gold-soft border border-warmborder text-left transition">
-                      <div class="text-[11px] font-bold text-forest">${t('studentParent')}</div>
-                      <div class="text-[10px] text-muted mt-0.5">ananya / 1234</div>
-                    </button>
-                    <button type="button" onclick="quickDemoLogin('tutor', 'riya', 'riya123')" class="p-2.5 rounded-xl bg-cream hover:bg-gold-soft border border-warmborder text-left transition">
-                      <div class="text-[11px] font-bold text-forest">${t('tutor')}</div>
-                      <div class="text-[10px] text-muted mt-0.5">riya / riya123</div>
-                    </button>
-                    <button type="button" onclick="quickDemoLogin('admin', 'admin', 'admin123')" class="p-2.5 rounded-xl bg-cream hover:bg-gold-soft border border-warmborder text-left transition">
-                      <div class="text-[11px] font-bold text-forest">${t('admin')}</div>
-                      <div class="text-[10px] text-muted mt-0.5">admin / admin123</div>
-                    </button>
-                  </div>
-                  <div class="flex justify-end">
-                    <button type="button" onclick="resetDemoData()" class="text-[11px] font-semibold text-muted hover:text-red-700 underline">
-                      ${t('resetDemo')}
-                    </button>
-                  </div>
-                </div>
-              ` : ''}
-            </div>
           </div>
         </div>
       `;
     }
 
     function selectLoginRole(role) { ui.loginRole = role; render(); }
-    function toggleDemoBox() { ui.showDemoBox = !ui.showDemoBox; render(); }
     function togglePassVisibility(id) {
       const inp = document.getElementById(id);
       if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -1100,19 +927,12 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const id = document.getElementById('login-id').value.trim().toLowerCase();
+      const rawId = document.getElementById('login-id').value.trim();
       const pass = document.getElementById('login-pass').value.trim();
-      attemptLogin(ui.loginRole, id, pass);
-    }
+      const role = ui.loginRole;
 
-    function quickDemoLogin(role, id, pass) {
-      ui.loginRole = role;
-      attemptLogin(role, id, pass);
-    }
-
-    function attemptLogin(role, id, pass) {
       if (role === 'admin') {
-        if (id === db.admin.id && pass === db.admin.password) {
+        if (rawId === ADMIN_ID && pass === ADMIN_PASS) {
           session = { role: 'admin', uid: 'admin' };
           ui.adminTab = 'overview';
           saveSession();
@@ -1120,7 +940,7 @@
           return;
         }
       } else if (role === 'tutor') {
-        const tut = db.tutors.find(x => x.id.toLowerCase() === id && x.password === pass);
+        const tut = db.tutors.find(x => x.id.toLowerCase() === rawId.toLowerCase() && x.password === pass);
         if (tut) {
           if (!tut.active) { showToast(t('accountPaused'), 'error'); return; }
           session = { role: 'tutor', uid: tut.uid };
@@ -1130,7 +950,7 @@
           return;
         }
       } else if (role === 'student') {
-        const stu = db.students.find(x => x.loginId.toLowerCase() === id && x.password === pass);
+        const stu = db.students.find(x => x.loginId.toLowerCase() === rawId.toLowerCase() && x.password === pass);
         if (stu) {
           if (!stu.active) { showToast(t('accountPaused'), 'error'); return; }
           session = { role: 'student', uid: stu.uid };
@@ -1146,13 +966,6 @@
     function logout() {
       session = null;
       saveSession();
-      render();
-    }
-
-    async function resetDemoData() {
-      db = createDemoData();
-      await persistDB();
-      showToast(t('demoResetSuccess'));
       render();
     }
 
@@ -1374,6 +1187,10 @@
     async function deleteTutor(uid) {
       db.tutors = db.tutors.filter(x => x.uid !== uid);
       db.students = db.students.filter(x => x.tutorUid !== uid);
+      db.attendance = db.attendance.filter(x => x.tutorUid !== uid);
+      db.exams = db.exams.filter(x => x.tutorUid !== uid);
+      db.fees = db.fees.filter(x => x.tutorUid !== uid);
+      db.schedules = db.schedules.filter(x => x.tutorUid !== uid);
       closeModal();
       render();
       await persistDB();
@@ -1417,12 +1234,12 @@
       const curMonth = getCurrentMonthISO();
       const todayAtt = db.attendance.find(a => a.tutorUid === tutor.uid && a.date === today);
       const presentToday = todayAtt ? Object.values(todayAtt.records || {}).filter(v => v === 'P').length : 0;
+      const attPctToday = myStudents.length ? Math.round((presentToday / myStudents.length) * 100) : 0;
 
-      let collected = 0, due = 0;
+      let collected = 0;
       myStudents.forEach(s => {
         const rec = db.fees.find(f => f.studentUid === s.uid && f.month === curMonth);
         if (rec && rec.status === 'paid') collected += Number(rec.amount || 0);
-        else due += Number(s.monthlyFee || 0);
       });
 
       const jsDay = (new Date().getDay() + 6) % 7;
@@ -1438,16 +1255,16 @@
 
           <div class="grid grid-cols-2 gap-2.5">
             <div class="bg-white rounded-2xl border border-warmborder p-3.5 shadow-card">
-              <div class="text-[11px] font-semibold text-muted">${t('myStudents')}</div>
+              <div class="text-[11px] font-semibold text-muted">${t('totalStudents')}</div>
               <div class="text-2xl font-bold text-ink mt-1">${myStudents.length}</div>
             </div>
             <div class="bg-white rounded-2xl border border-warmborder p-3.5 shadow-card">
               <div class="text-[11px] font-semibold text-muted">${t('todaysAttendance')}</div>
-              <div class="text-2xl font-bold text-forest mt-1">${presentToday}<span class="text-sm text-muted font-normal">/${myStudents.length}</span></div>
+              <div class="text-2xl font-bold text-forest mt-1">${attPctToday}%</div>
             </div>
             <div class="bg-white rounded-2xl border border-warmborder p-3.5 shadow-card">
-              <div class="text-[11px] font-semibold text-muted">${t('feesCollectedDue')}</div>
-              <div class="text-sm font-bold text-forest mt-1.5">₹${collected} <span class="text-red-600 font-semibold">/ ₹${due}</span></div>
+              <div class="text-[11px] font-semibold text-muted">${t('monthlyFees')}</div>
+              <div class="text-xl font-bold text-forest mt-1">₹${collected.toLocaleString('en-IN')}</div>
             </div>
             <div class="bg-white rounded-2xl border border-warmborder p-3.5 shadow-card">
               <div class="text-[11px] font-semibold text-muted">${t('upcomingClasses')}</div>
@@ -1677,7 +1494,10 @@
               <h2 class="font-editorial text-xl font-bold text-ink mt-1">${s.name}</h2>
               <p class="text-xs text-muted">${s.parentName || ''} · WA: ${s.whatsapp || '-'}</p>
             </div>
-            <button onclick="closeModal()" class="p-1 text-muted">${ICONS.close}</button>
+            <div class="flex items-center gap-1.5">
+              ${s.whatsapp ? `<button onclick="openQuickStudentWhatsApp('${s.uid}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">💬 WA</button>` : ''}
+              <button onclick="closeModal()" class="p-1 text-muted">${ICONS.close}</button>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -1731,7 +1551,31 @@
 
           <div class="flex gap-2 pt-2 border-t border-warmborder">
             <button onclick="openStudentModal('${s.uid}')" class="flex-1 py-2.5 rounded-xl bg-cream border border-warmborder text-xs font-semibold text-ink">${t('edit')}</button>
-            <button onclick="deleteStudent('${s.uid}')" class="flex-1 py-2.5 rounded-xl bg-red-50 border border-red-100 text-xs font-semibold text-red-700">${t('delete')}</button>
+            <button onclick="confirmDeleteStudent('${s.uid}')" class="flex-1 py-2.5 rounded-xl bg-red-50 border border-red-100 text-xs font-semibold text-red-700">${t('delete')}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openQuickStudentWhatsApp(studentUid) {
+      const tutor = getCurrentTutor();
+      const student = db.students.find(s => s.uid === studentUid);
+      const sig = tutor.settings.tuitionName || tutor.name;
+      const defLang = tutor.settings.defaultMsgLang || 'bn';
+      const builder = (l) => l === 'bn'
+        ? `নমস্কার,\n${student.name}-এর বিষয়ে একটি আপডেট:\n\n— ${sig}`
+        : `Hello,\nUpdate regarding ${student.name}:\n\n— ${sig}`;
+      openWhatsAppComposer(student, defLang, builder);
+    }
+
+    function confirmDeleteStudent(uid) {
+      openModal(`
+        <div class="bg-white w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl p-5 shadow-xl animate-fade-up">
+          <h3 class="font-editorial text-lg font-bold text-ink">${t('confirmDelete')}</h3>
+          <p class="text-xs text-muted mt-2">${t('confirmDeleteStudent')}</p>
+          <div class="flex gap-2 mt-4">
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-warmborder text-xs font-semibold text-muted">${t('cancel')}</button>
+            <button onclick="deleteStudent('${uid}')" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold">${t('delete')}</button>
           </div>
         </div>
       `);
@@ -1773,7 +1617,6 @@
               </div>
             </div>
 
-            <!-- Optional Homework Card -->
             <div class="bg-white rounded-2xl border border-warmborder p-3.5 shadow-card space-y-2.5">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" ${ui.includeHW ? 'checked' : ''} onchange="toggleIncludeHW(this.checked)" class="w-4 h-4 accent-forest rounded" />
@@ -1794,7 +1637,7 @@
             ` : `
               <div class="flex items-center justify-between gap-2">
                 <button onclick="markAllPresent()" class="px-3.5 py-2 rounded-xl bg-forest-soft text-forest text-xs font-semibold hover:bg-forest hover:text-white transition">✓ ${t('markAllPresent')}</button>
-                <button onclick="saveDailyAttendanceToCloud()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm">☁️ ${t('saveToCloud')}</button>
+                <button onclick="saveDailyAttendanceToCloud()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm">${t('saveAttendance')}</button>
               </div>
 
               <div class="space-y-2">
@@ -1962,7 +1805,7 @@
       openWhatsAppComposer(student, defLang, builder);
     }
 
-    function openFeeReceiptWhatsApp(studentUid, month) {
+    function openFeeWhatsApp(studentUid, month, isPaid) {
       const tutor = getCurrentTutor();
       const student = db.students.find(s => s.uid === studentUid);
       const rec = db.fees.find(f => f.studentUid === studentUid && f.month === month);
@@ -1971,9 +1814,16 @@
       const amt = rec ? rec.amount : student.monthlyFee;
       const paidDate = rec ? rec.paidDate : getTodayISO();
 
-      const builder = (l) => l === 'bn'
-        ? `নমস্কার,\n${student.name}-এর ${formatMonthName(month, 'bn')} মাসের টিউশন ফি ₹${amt} পরিশোধিত হয়েছে (তারিখ: ${paidDate})।\nধন্যবাদ।\n\n— ${sig}`
-        : `Hello,\nTuition fee receipt for ${student.name}:\nMonth: ${formatMonthName(month, 'en')}\nAmount Paid: ₹${amt}\nDate: ${paidDate}\nThank you!\n\n— ${sig}`;
+      const builder = (l) => {
+        if (isPaid) {
+          return l === 'bn'
+            ? `নমস্কার,\n${student.name}-এর ${formatMonthName(month, 'bn')} মাসের টিউশন ফি ₹${amt} পরিশোধিত হয়েছে (তারিখ: ${paidDate})।\nধন্যবাদ।\n\n— ${sig}`
+            : `Hello,\nTuition fee receipt for ${student.name}:\nMonth: ${formatMonthName(month, 'en')}\nAmount Paid: ₹${amt}\nDate: ${paidDate}\nThank you!\n\n— ${sig}`;
+        }
+        return l === 'bn'
+          ? `নমস্কার,\n${student.name}-এর ${formatMonthName(month, 'bn')} মাসের টিউশন ফি ₹${amt} বকেয়া রয়েছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন।\n\n— ${sig}`
+          : `Hello,\nGentle reminder: Tuition fee of ₹${amt} for ${student.name} (${formatMonthName(month, 'en')}) is pending.\n\n— ${sig}`;
+      };
       openWhatsAppComposer(student, defLang, builder);
     }
 
@@ -2182,6 +2032,13 @@
 
     function renderTutorFees(tutor) {
       const students = getTutorStudents(tutor.uid).filter(s => ui.feeClass === 'all' || s.className === ui.feeClass);
+      let col = 0, due = 0;
+      students.forEach(s => {
+        const rec = db.fees.find(f => f.studentUid === s.uid && f.month === ui.feeMonth);
+        if (rec && rec.status === 'paid') col += Number(rec.amount || 0);
+        else due += Number(s.monthlyFee || 0);
+      });
+
       return `
         <div class="space-y-4">
           <h1 class="font-editorial text-xl font-bold text-ink">${t('feeCollection')}</h1>
@@ -2193,8 +2050,19 @@
             </select>
           </div>
 
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white rounded-2xl border border-warmborder p-3 shadow-card">
+              <div class="text-[11px] text-muted">${t('collected')}</div>
+              <div class="text-lg font-bold text-forest">₹${col.toLocaleString('en-IN')}</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-warmborder p-3 shadow-card">
+              <div class="text-[11px] text-muted">${t('due')}</div>
+              <div class="text-lg font-bold text-red-700">₹${due.toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+
           <div class="space-y-2">
-            ${students.map(s => {
+            ${students.length === 0 ? `<div class="bg-white rounded-2xl border border-dashed border-warmborder p-6 text-center text-xs text-muted">${t('noStudentsFound')}</div>` : students.map(s => {
               const rec = db.fees.find(f => f.studentUid === s.uid && f.month === ui.feeMonth);
               const isPaid = rec && rec.status === 'paid';
               return `
@@ -2205,11 +2073,14 @@
                   </div>
                   ${isPaid ? `
                     <div class="flex items-center gap-1 shrink-0">
-                      <button onclick="openFeeReceiptWhatsApp('${s.uid}', '${ui.feeMonth}')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-semibold">💬 ${t('sendReceipt')}</button>
+                      <button onclick="openFeeWhatsApp('${s.uid}', '${ui.feeMonth}', true)" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-semibold">💬 ${t('sendReceipt')}</button>
                       <button onclick="markFeeDue('${s.uid}', '${ui.feeMonth}')" class="px-2 py-1 rounded-lg border border-warmborder text-[11px] text-muted">↺</button>
                     </div>
                   ` : `
-                    <button onclick="openMarkPaidModal('${s.uid}', '${ui.feeMonth}')" class="px-3 py-1.5 rounded-full bg-forest text-white text-xs font-semibold shrink-0">${t('markPaid')}</button>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="openFeeWhatsApp('${s.uid}', '${ui.feeMonth}', false)" class="px-2 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">💬 ${t('sendReminder')}</button>
+                      <button onclick="openMarkPaidModal('${s.uid}', '${ui.feeMonth}')" class="px-2.5 py-1.5 rounded-full bg-forest text-white text-[11px] font-semibold">${t('markPaid')}</button>
+                    </div>
                   `}
                 </div>
               `;
@@ -2494,6 +2365,12 @@
       const days = t('days');
       const mySched = db.schedules.filter(sc => sc.tutorUid === student.tutorUid && sc.className === student.className).sort((a, b) => a.day - b.day);
 
+      // Find latest homework for this student's class
+      const hwEntry = db.attendance
+        .filter(a => a.tutorUid === student.tutorUid && a.homework && a.homework[student.className])
+        .sort((a, b) => b.date.localeCompare(a.date))[0];
+      const latestHW = hwEntry ? { date: hwEntry.date, ...hwEntry.homework[student.className] } : null;
+
       return `
         <div class="px-4 pt-4 space-y-4 animate-fade-up">
           <div class="bg-forest text-white rounded-2xl p-5 shadow-card">
@@ -2525,6 +2402,21 @@
             </div>
           </div>
 
+          <!-- Latest Homework -->
+          <div class="bg-white rounded-2xl border border-warmborder p-4 shadow-card">
+            <h2 class="font-editorial text-lg font-bold text-ink mb-2">${t('latestHomework')}</h2>
+            ${latestHW ? `
+              <div class="p-3 rounded-xl bg-cream border border-warmborder text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-forest">${tSubject(latestHW.subject)}</span>
+                  <span class="text-[10px] text-muted">${latestHW.date}</span>
+                </div>
+                <p class="text-ink mt-1">${latestHW.topic}</p>
+              </div>
+            ` : `<div class="text-xs text-muted">${t('noHomeworkYet')}</div>`}
+          </div>
+
+          <!-- Upcoming Classes -->
           <div class="bg-white rounded-2xl border border-warmborder p-4 shadow-card">
             <h2 class="font-editorial text-lg font-bold text-ink mb-2.5">${t('upcomingClasses')}</h2>
             ${mySched.length === 0 ? `<div class="text-xs text-muted">${t('noClassesDay')}</div>` : `
@@ -2546,14 +2438,19 @@
     }
 
     function renderStudentAttendance(student) {
-      const recs = db.attendance.filter(a => a.tutorUid === student.tutorUid && a.records && a.records[student.uid]).sort((a, b) => b.date.localeCompare(a.date));
+      const recs = db.attendance
+        .filter(a => a.tutorUid === student.tutorUid && a.date.startsWith(ui.stuAttMonth) && a.records && a.records[student.uid])
+        .sort((a, b) => b.date.localeCompare(a.date));
       let p = 0, a = 0;
       recs.forEach(r => { if (r.records[student.uid] === 'P') p++; else a++; });
       const pct = recs.length ? Math.round((p / recs.length) * 100) : 0;
 
       return `
         <div class="px-4 pt-4 space-y-4 animate-fade-up">
-          <h1 class="font-editorial text-2xl font-bold text-ink">${t('attendanceTracker')}</h1>
+          <div class="flex items-center justify-between">
+            <h1 class="font-editorial text-2xl font-bold text-ink">${t('attendanceTracker')}</h1>
+            <input type="month" value="${ui.stuAttMonth}" onchange="setStuAttMonth(this.value)" class="px-2.5 py-1.5 rounded-xl border border-warmborder bg-white text-xs font-medium" />
+          </div>
 
           <div class="grid grid-cols-3 gap-2.5">
             <div class="bg-white rounded-2xl border border-warmborder p-3 text-center shadow-card">
@@ -2591,6 +2488,8 @@
         </div>
       `;
     }
+
+    function setStuAttMonth(v) { ui.stuAttMonth = v; render(); }
 
     function renderStudentPerformance(student) {
       const classExams = db.exams.filter(ex => ex.tutorUid === student.tutorUid && ex.className === student.className && ex.marks && ex.marks[student.uid] !== undefined);
@@ -2781,20 +2680,19 @@
       }
     }
 
-    // Expose functions to global window for inline HTML handlers
     Object.assign(window, {
       setLanguage, showCloudErrorInfo, closeModal, logout,
-      selectLoginRole, toggleDemoBox, togglePassVisibility, handleLogin, quickDemoLogin, resetDemoData,
+      selectLoginRole, togglePassVisibility, handleLogin,
       setAdminTab, openTutorModal, fillRandomPass, saveTutor, toggleTutorActive, confirmDeleteTutor, deleteTutor,
       setTutorTab, goTutorAtt, goTutorMore,
-      setStudentClassFilter, openStudentModal, autoFillClassFee, saveStudent, openStudentTracker, deleteStudent,
+      setStudentClassFilter, openStudentModal, autoFillClassFee, saveStudent, openStudentTracker, openQuickStudentWhatsApp, confirmDeleteStudent, deleteStudent,
       setAttSubTab, setAttDate, setAttClass, setAttMonth, toggleIncludeHW, setHwSubject, setHwTopic,
       markAttendance, markAllPresent, saveDailyAttendanceToCloud,
-      openAttendanceWhatsApp, openExamWhatsApp, openFeeReceiptWhatsApp, switchWAMsgLang, copyWAMessage, sendViaWhatsApp,
+      openAttendanceWhatsApp, openExamWhatsApp, openFeeWhatsApp, switchWAMsgLang, copyWAMessage, sendViaWhatsApp,
       openAddExamModal, saveExamMarks,
       setTutorMoreTab, setFeeMonth, setFeeClass, openMarkPaidModal, confirmMarkPaid, markFeeDue, saveClassFees,
       openAddScheduleModal, saveScheduleSlot, deleteScheduleSlot, saveTuitionSettings,
-      setStudentTab, setStuPerfSubject, setStuPerfChart
+      setStudentTab, setStuAttMonth, setStuPerfSubject, setStuPerfChart
     });
 
     // Boot
