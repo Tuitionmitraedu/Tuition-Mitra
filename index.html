@@ -116,6 +116,22 @@
       const LOCAL_DB_KEY = 'tutordesk_prod_v4';
       const LANG_KEY = 'tutordesk_lang_v4';
       const SESSION_KEY = 'tutordesk_session_v4';
+      const DEFAULT_LOGIN_LINK = 'https://talkwithmra-ui.github.io/Tuition-Mitra/';
+
+      const DEFAULT_WA_TEMPLATES = {
+        bn: {
+          credentials: 'নমস্কার,\n{tuitionName}-এ {studentName} ({className})-এর ছাত্র অ্যাকাউন্ট তৈরি হয়েছে।\n\nলগইন আইডি: {loginId}\nপাসওয়ার্ড: {password}\n\nহোমপেজ লগইন লিংক: {loginLink}',
+          attendance: 'নমস্কার,\nআজ ({date}) {studentName} ক্লাসে {status} ছিল।\n— {tuitionName}\n\nলগইন লিংক: {loginLink}',
+          exam: 'নমস্কার,\n{studentName}-এর পরীক্ষার ফলাফল:\nপরীক্ষা: {examTitle} ({subject})\nপ্রাপ্ত নম্বর: {marks}/{fullMarks} ({percentage}%)\n— {tuitionName}\n\nলগইন লিংক: {loginLink}',
+          fee: 'নমস্কার,\n{studentName}-এর {month} মাসের টিউশন ফি (₹{amount}) {status}।\n— {tuitionName}\n\nলগইন লিংক: {loginLink}'
+        },
+        en: {
+          credentials: 'Hello,\n{studentName}\'s ({className}) student account is ready at {tuitionName}.\n\nLogin ID: {loginId}\nPassword: {password}\n\nHomepage Login Link: {loginLink}',
+          attendance: 'Hello,\nToday ({date}), {studentName} was marked {status} in class.\n— {tuitionName}\n\nLogin Link: {loginLink}',
+          exam: 'Hello,\nExam Result for {studentName}:\nExam: {examTitle} ({subject})\nMarks: {marks}/{fullMarks} ({percentage}%)\n— {tuitionName}\n\nLogin Link: {loginLink}',
+          fee: 'Hello,\nTuition fee for {studentName} ({month}) of ₹{amount} is {status}.\n— {tuitionName}\n\nLogin Link: {loginLink}'
+        }
+      };
 
       const DEFAULT_FEE_STRUCTURE = { 'Class 7': 300, 'Class 8': 300, 'Class 9': 300, 'Class 10': 350 };
       const QB_CLASSES = ['7', '8', '9', '10'];
@@ -297,8 +313,8 @@
           attendanceRate: 'Attendance', overallAvg: 'Avg', selfTests: 'Self Tests',
           markAllPresent: 'Mark All Present', present: 'Present', absent: 'Absent', saveRegister: 'Save Register',
           whatsappSummary: 'WhatsApp', copiedToast: 'Copied to clipboard!', noPhone: 'No WhatsApp number saved.',
-          addExam: 'Add Exam', examTitle: 'Exam Title', subject: 'Subject', date: 'Date', fullMarks: 'Full Marks',
-          enterMarks: 'Enter Marks', noExams: 'No exams recorded yet.', marksSaved: 'Exam saved!',
+          addExam: 'Add Exam', editExam: 'Edit Exam & Marks', examTitle: 'Exam Title', subject: 'Subject', date: 'Date', fullMarks: 'Full Marks',
+          enterMarks: 'Enter Marks', noExams: 'No exams recorded yet.', marksSaved: 'Exam saved!', examUpdated: 'Exam updated!',
           schedule: 'Schedule', fees: 'Fees', homework: 'Homework', settings: 'Settings',
           classSchedule: 'Class Schedule', addSlot: 'Add Class Slot', editSlot: 'Edit Class Slot',
           dayOfWeek: 'Day', startTime: 'Start', endTime: 'End', roomNote: 'Room / Note (optional)',
@@ -310,6 +326,20 @@
           recordPayment: 'Record Payment', markPaid: 'Mark Paid', amount: 'Amount (₹)', mode: 'Mode',
           assignHomework: 'Assign Homework', hwTopic: 'Homework Topic / Instructions', noHomework: 'No homework assigned.',
           tuitionSettings: 'Tuition Settings', tuitionName: 'Tuition Name', teacherName: 'Teacher Name',
+          loginLinkLabel: 'Homepage Login Link (Auto-added to WhatsApp)',
+          waSettingsTitle: 'WhatsApp Message Templates',
+          waDefaultLang: 'Default WhatsApp Language',
+          waCredsTpl: 'Student Login Credentials',
+          waAttTpl: 'Attendance Update',
+          waExamTpl: 'Exam Result',
+          waFeeTpl: 'Fee Status / Receipt',
+          resetTemplates: 'Reset Default Templates',
+          waModalTitle: 'Edit & Send WhatsApp',
+          waPhoneLabel: 'WhatsApp Number (with country code)',
+          waMsgLabel: 'Message (editable before sending)',
+          waSendBtn: 'Send on WhatsApp',
+          waCopyBtn: 'Copy',
+          sendCredsWA: 'Share Login',
           questionBank: 'Question Bank', selectClass: 'Select Class', addQuestion: 'Add Question',
           editQuestion: 'Edit Question', searchQB: 'Search questions or chapters...',
           bulkImport: 'Bulk Import (JSON)', exportQB: 'Export QB JSON', copySample: 'Copy Sample JSON',
@@ -354,8 +384,8 @@
           attendanceRate: 'উপস্থিতি', overallAvg: 'গড়', selfTests: 'নিজের টেস্ট',
           markAllPresent: 'সবাই উপস্থিত', present: 'উপস্থিত', absent: 'অনুপস্থিত', saveRegister: 'সংরক্ষণ করুন',
           whatsappSummary: 'হোয়াটসঅ্যাপ', copiedToast: 'কপি হয়েছে!', noPhone: 'হোয়াটসঅ্যাপ নম্বর দেওয়া নেই।',
-          addExam: 'পরীক্ষা যোগ করুন', examTitle: 'পরীক্ষার নাম', subject: 'বিষয়', date: 'তারিখ', fullMarks: 'পূর্ণমান',
-          enterMarks: 'নম্বর লিখুন', noExams: 'কোনো পরীক্ষা যুক্ত হয়নি।', marksSaved: 'পরীক্ষা সংরক্ষিত হয়েছে!',
+          addExam: 'পরীক্ষা যোগ করুন', editExam: 'পরীক্ষা ও নম্বর সম্পাদনা', examTitle: 'পরীক্ষার নাম', subject: 'বিষয়', date: 'তারিখ', fullMarks: 'পূর্ণমান',
+          enterMarks: 'নম্বর লিখুন', noExams: 'কোনো পরীক্ষা যুক্ত হয়নি।', marksSaved: 'পরীক্ষা সংরক্ষিত হয়েছে!', examUpdated: 'পরীক্ষা আপডেট হয়েছে!',
           schedule: 'রুটিন', fees: 'ফি', homework: 'হোমওয়ার্ক', settings: 'সেটিংস',
           classSchedule: 'ক্লাস রুটিন', addSlot: 'ক্লাস স্লট যোগ', editSlot: 'স্লট সম্পাদনা',
           dayOfWeek: 'বার', startTime: 'শুরু', endTime: 'শেষ', roomNote: 'রুম / নোট (ঐচ্ছিক)',
@@ -367,6 +397,20 @@
           recordPayment: 'ফি জমা নিন', markPaid: 'জমা নিন', amount: 'পরিমাণ (₹)', mode: 'মাধ্যম',
           assignHomework: 'হোমওয়ার্ক দিন', hwTopic: 'হোমওয়ার্কের বিবরণ', noHomework: 'কোনো হোমওয়ার্ক নেই।',
           tuitionSettings: 'টিউশন সেটিংস', tuitionName: 'টিউশনের নাম', teacherName: 'শিক্ষকের নাম',
+          loginLinkLabel: 'হোমপেজ লগইন লিংক (সব হোয়াটসঅ্যাপ মেসেজে যুক্ত হবে)',
+          waSettingsTitle: 'হোয়াটসঅ্যাপ মেসেজ টেমপ্লেট',
+          waDefaultLang: 'হোয়াটসঅ্যাপের ডিফল্ট ভাষা',
+          waCredsTpl: 'ছাত্রের লগইন আইডি ও পাসওয়ার্ড',
+          waAttTpl: 'উপস্থিতি মেসেজ',
+          waExamTpl: 'পরীক্ষার ফলাফল',
+          waFeeTpl: 'ফি রসিদ / বকেয়া',
+          resetTemplates: 'ডিফল্ট টেমপ্লেটে রিসেট করুন',
+          waModalTitle: 'মেসেজ সম্পাদনা ও হোয়াটসঅ্যাপ',
+          waPhoneLabel: 'হোয়াটসঅ্যাপ নম্বর (কান্ট্রি কোড সহ)',
+          waMsgLabel: 'মেসেজ (পাঠানোর আগে সম্পাদনা করতে পারেন)',
+          waSendBtn: 'হোয়াটসঅ্যাপে পাঠান',
+          waCopyBtn: 'কপি',
+          sendCredsWA: 'লগইন পাঠান',
           questionBank: 'প্রশ্নব্যাংক', selectClass: 'শ্রেণি নির্বাচন করুন', addQuestion: 'প্রশ্ন যোগ করুন',
           editQuestion: 'প্রশ্ন সম্পাদনা', searchQB: 'প্রশ্ন বা অধ্যায় খুঁজুন...',
           bulkImport: 'বাল্ক ইম্পোর্ট (JSON)', exportQB: 'এক্সপোর্ট JSON', copySample: 'স্যাম্পল JSON কপি',
@@ -399,6 +443,24 @@
       let firestoreSetDoc = null, firestoreDocFn = null, fdbInstance = null, stateDocRef = null;
       let qbDocsMap = {};
 
+      function cloneDefaultTemplates() {
+        return { bn: { ...DEFAULT_WA_TEMPLATES.bn }, en: { ...DEFAULT_WA_TEMPLATES.en } };
+      }
+
+      function normalizeSettings(raw) {
+        const s = (raw && typeof raw === 'object') ? raw : {};
+        return {
+          tuitionName: s.tuitionName || 'TutorDesk',
+          teacherName: s.teacherName || '',
+          loginLink: s.loginLink || DEFAULT_LOGIN_LINK,
+          waLang: s.waLang === 'en' ? 'en' : 'bn',
+          waTemplates: {
+            bn: { ...DEFAULT_WA_TEMPLATES.bn, ...(s.waTemplates?.bn || {}) },
+            en: { ...DEFAULT_WA_TEMPLATES.en, ...(s.waTemplates?.en || {}) }
+          }
+        };
+      }
+
       function normalizeClassName(cls) {
         const s = String(cls || '').trim();
         if (!s) return 'Class 7';
@@ -419,7 +481,7 @@
           tutors: [], students: [], attendance: [], exams: [], fees: [], schedule: [], homework: [],
           questions: [], customSyllabus: {}, selfTests: [],
           feeStructure: { ...DEFAULT_FEE_STRUCTURE },
-          settings: { tuitionName: 'TutorDesk', teacherName: '' }
+          settings: normalizeSettings({})
         };
       }
 
@@ -441,7 +503,7 @@
           customSyllabus: (data.customSyllabus && typeof data.customSyllabus === 'object') ? data.customSyllabus : {},
           selfTests: Array.isArray(data.selfTests) ? data.selfTests : [],
           feeStructure: fs,
-          settings: { tuitionName: data.settings?.tuitionName || 'TutorDesk', teacherName: data.settings?.teacherName || '' }
+          settings: normalizeSettings(data.settings)
         };
       }
 
@@ -530,15 +592,16 @@
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       }
-      function formatMonthName(ym) {
+      function formatMonthName(ym, forceLang = null) {
         const [y, m] = ym.split('-').map(Number);
-        return new Date(y, m - 1, 1).toLocaleDateString(lang === 'bn' ? 'bn-IN' : 'en-IN', { month: 'long', year: 'numeric' });
+        const l = forceLang || lang;
+        return new Date(y, m - 1, 1).toLocaleDateString(l === 'bn' ? 'bn-IN' : 'en-IN', { month: 'long', year: 'numeric' });
       }
       const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       function fmtNum(val) { const s = String(val); return lang === 'bn' ? s.replace(/[0-9]/g, d => BN_DIGITS[d]) : s; }
       function esc(str) { return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
       function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
-      function tSub(sub) { return lang === 'bn' ? (GENERAL_SUBJECTS_BN[sub] || sub) : sub; }
+      function tSub(sub, forceLang = null) { const l = forceLang || lang; return l === 'bn' ? (GENERAL_SUBJECTS_BN[sub] || sub) : sub; }
       function getAllClasses() { return sortClassNames(Object.keys(db.feeStructure || DEFAULT_FEE_STRUCTURE)); }
       function getDefaultFee(cls) { return Number(db.feeStructure?.[cls] ?? 300); }
       function classDigit(cls) { const m = String(cls || '').match(/\d+/); return m ? m[0] : '9'; }
@@ -550,9 +613,13 @@
       function renderSubjectPills(subs) {
         return subs.map(s => `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-variant text-primary text-[11px] font-semibold">${esc(tSub(s))}</span>`).join('');
       }
+      function getTutorSettings(tutor) {
+        return normalizeSettings({ ...db.settings, ...(tutor?.settings || {}) });
+      }
 
       const ui = {
         loginRole: 'student', adminTab: 'overview', tutorTab: 'dashboard', tutorMoreTab: 'schedule',
+        settingsTplLang: 'bn',
         studentFilterClass: 'all', attDate: getTodayISO(), attClass: 'Class 10', feeMonth: getCurrentMonthISO(), feeClass: 'all',
         studentTab: 'dashboard', stuPerfSection: 'tuition', stuPerfChartType: 'bar', stuPerfSubject: 'all',
         stuSelfChartType: 'bar', stuSelfSubject: 'all',
@@ -655,6 +722,130 @@
           modalHistoryPushed = false;
           if (historyDepth > 0) { isHandlingPopState = true; try { window.history.back(); } catch (e) {} setTimeout(() => { isHandlingPopState = false; }, 50); }
         } else { modalHistoryPushed = false; }
+      }
+
+      /***********************************************************************
+       * 5B. EDITABLE WHATSAPP MESSAGE BUILDER & MODAL (BN DEFAULT + EN TOGGLE)
+       ***********************************************************************/
+      let waModalCtx = { type: 'credentials', studentUid: '', extra: {}, msgLang: 'bn' };
+
+      function buildWAMessage(type, student, extra, msgLang) {
+        const tutor = getCurrentTutor();
+        const st = getTutorSettings(tutor);
+        const l = msgLang === 'en' ? 'en' : 'bn';
+        const link = (st.loginLink || DEFAULT_LOGIN_LINK).trim();
+        const tpl = st.waTemplates?.[l]?.[type] || DEFAULT_WA_TEMPLATES[l][type] || '';
+
+        const vars = {
+          tuitionName: st.tuitionName || 'TutorDesk',
+          teacherName: st.teacherName || tutor?.name || '',
+          studentName: student?.name || '',
+          className: student?.className || '',
+          loginId: student?.loginId || '',
+          password: student?.password || '',
+          loginLink: link,
+          date: extra.date || getTodayISO(),
+          status: '',
+          examTitle: '',
+          subject: '',
+          marks: '',
+          fullMarks: '',
+          percentage: '',
+          month: extra.month ? formatMonthName(extra.month, l) : '',
+          amount: extra.amount != null ? String(extra.amount) : ''
+        };
+
+        if (type === 'attendance') {
+          const isP = extra.status !== 'A';
+          vars.status = l === 'bn' ? (isP ? 'উপস্থিত' : 'অনুপস্থিত') : (isP ? 'Present' : 'Absent');
+        } else if (type === 'exam') {
+          const ex = db.exams.find(x => x.id === extra.examId);
+          if (ex) {
+            const sc = Number(ex.marks?.[student.uid] ?? 0);
+            const fm = Number(ex.fullMarks || 1);
+            vars.examTitle = ex.title || '';
+            vars.subject = tSub(ex.subject, l);
+            vars.marks = String(sc);
+            vars.fullMarks = String(fm);
+            vars.percentage = String(Math.round((sc / fm) * 100));
+          }
+        } else if (type === 'fee') {
+          const isPaid = !!extra.isPaid;
+          vars.status = l === 'bn' ? (isPaid ? 'জমা হয়েছে (ধন্যবাদ)' : 'বকেয়া রয়েছে') : (isPaid ? 'Paid (Thank you)' : 'Due');
+        }
+
+        let msg = tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{${k}}`));
+        // Guarantee homepage login link is attached after each WhatsApp message
+        if (link && !msg.includes(link)) {
+          msg += (l === 'bn' ? `\n\nলগইন লিংক: ${link}` : `\n\nLogin Link: ${link}`);
+        }
+        return msg;
+      }
+
+      function openWAModal(type, studentUid, extra = {}, forcedLang = null) {
+        const stu = db.students.find(x => x.uid === studentUid);
+        if (!stu) return;
+        const tutor = getCurrentTutor();
+        const st = getTutorSettings(tutor);
+        const msgLang = forcedLang || st.waLang || 'bn';
+        waModalCtx = { type, studentUid, extra, msgLang };
+        const generated = buildWAMessage(type, stu, extra, msgLang);
+
+        openModal(`<div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-xl animate-fade-up max-h-[90vh] overflow-y-auto space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-xl font-bold text-primary">${esc(t('waModalTitle'))}</h2>
+              <div class="text-xs text-muted">${esc(stu.name)} · ${esc(stu.className)}</div>
+            </div>
+            <button type="button" onclick="TD.closeModal()" class="p-1 text-muted"><span class="material-symbols-outlined">close</span></button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-surface-low border border-outline-warm">
+            <span class="text-xs font-semibold text-ink">Language / ভাষা</span>
+            <div class="inline-flex p-0.5 rounded-full bg-white border border-outline-warm text-xs">
+              <button type="button" onclick="TD.switchWAModalLang('bn')" class="px-3 py-1 rounded-full font-semibold transition ${msgLang === 'bn' ? 'bg-primary text-white' : 'text-muted'}">বাংলা</button>
+              <button type="button" onclick="TD.switchWAModalLang('en')" class="px-3 py-1 rounded-full font-semibold transition ${msgLang === 'en' ? 'bg-primary text-white' : 'text-muted'}">EN</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">${esc(t('waPhoneLabel'))}</label>
+            <input id="wa-phone-input" type="tel" value="${esc(stu.whatsapp || '')}" placeholder="919830000000" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm font-mono" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-1">${esc(t('waMsgLabel'))}</label>
+            <textarea id="wa-msg-text" rows="7" class="w-full rounded-xl border border-outline-warm bg-surface-low text-xs leading-relaxed p-3 focus:bg-white focus:border-primary focus:ring-primary">${esc(generated)}</textarea>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="TD.copyWAModalMessage()" class="px-4 py-2.5 rounded-full border border-outline-warm text-xs font-semibold text-ink hover:bg-surface-low">${esc(t('waCopyBtn'))}</button>
+            <button type="button" onclick="TD.sendWAModalMessage()" class="flex-1 py-2.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-[17px]">send</span>
+              <span>${esc(t('waSendBtn'))}</span>
+            </button>
+          </div>
+        </div>`);
+      }
+
+      function switchWAModalLang(newLang) {
+        openWAModal(waModalCtx.type, waModalCtx.studentUid, waModalCtx.extra, newLang);
+      }
+
+      function copyWAModalMessage() {
+        const txt = document.getElementById('wa-msg-text')?.value || '';
+        copyTextToClipboard(txt);
+      }
+
+      function sendWAModalMessage() {
+        const phone = (document.getElementById('wa-phone-input')?.value || '').replace(/\D/g, '');
+        const txt = (document.getElementById('wa-msg-text')?.value || '').trim();
+        if (!txt) return;
+        const url = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(txt)}`
+          : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+        window.open(url, '_blank');
+        closeModal();
       }
 
       /***********************************************************************
@@ -865,7 +1056,7 @@
         const password = document.getElementById('tut-pass').value.trim();
         const active = document.getElementById('tut-active').checked;
         if (uid) { const tut = db.tutors.find(x => x.uid === uid); if (tut) Object.assign(tut, { name, id, password, active }); }
-        else db.tutors.push({ uid: 'tut_' + Date.now(), name, id, password, active, settings: { tuitionName: name + ' Tuition', teacherName: name } });
+        else db.tutors.push({ uid: 'tut_' + Date.now(), name, id, password, active, settings: normalizeSettings({ tuitionName: name + ' Tuition', teacherName: name }) });
         closeModal(); persistDB(); render(); showToast(t('saveChanges') + ' ✓');
       }
 
@@ -987,12 +1178,13 @@
               const st = getStudentQuickStats(s);
               return `<article class="bg-white rounded-2xl border border-outline-warm p-4 shadow-card space-y-3">
                 <div class="flex items-start justify-between gap-2">
-                  <div>
+                  <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap"><h3 class="font-bold text-ink text-base">${esc(s.name)}</h3><span class="px-2 py-0.5 rounded-full bg-surface-variant text-[11px] font-semibold text-primary">${esc(s.className)}</span></div>
                     <div class="text-xs text-muted mt-0.5 font-mono">ID: ${esc(s.loginId)} / ${esc(s.password)}</div>
                   </div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-1.5 shrink-0">
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.curFeePaid ? 'bg-success-container text-primary' : 'bg-error-container text-error'}">${esc(st.curFeePaid ? t('paid') : t('due'))}</span>
+                    <button onclick="TD.openWAModal('credentials', '${s.uid}')" title="${esc(t('sendCredsWA'))}" class="w-7 h-7 rounded-lg bg-success-container text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">send</span></button>
                     <button onclick="TD.openStudentModal('${s.uid}')" class="w-7 h-7 rounded-lg bg-surface-low text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">edit</span></button>
                     <button onclick="TD.deleteStudent('${s.uid}')" class="w-7 h-7 rounded-lg bg-error-container text-error flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">delete</span></button>
                   </div>
@@ -1034,6 +1226,10 @@
               </div>
               <label class="flex items-center gap-2"><input id="stu-active" type="checkbox" ${!s || s.active ? 'checked' : ''} class="w-4 h-4 text-primary rounded" /><span class="text-xs">${esc(t('active'))}</span></label>
             </div>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-success-container/60 border border-success/20 text-xs font-semibold text-primary cursor-pointer">
+              <input id="stu-send-wa" type="checkbox" ${!s ? 'checked' : ''} class="w-4 h-4 text-primary rounded" />
+              <span>💬 ${esc(t('sendCredsWA'))} (${esc(t('whatsappSummary'))})</span>
+            </label>
             <div class="flex gap-2 pt-2"><button type="button" onclick="TD.closeModal()" class="flex-1 py-2.5 rounded-full border border-outline-warm text-xs font-semibold text-muted">${esc(t('cancel'))}</button><button type="submit" class="flex-1 py-2.5 rounded-full bg-primary text-white text-xs font-semibold">${esc(t('save'))}</button></div>
           </form>
         </div>`);
@@ -1042,6 +1238,7 @@
       function saveStudent(e, uid) {
         e.preventDefault();
         const tutor = getCurrentTutor();
+        const sendWA = !!document.getElementById('stu-send-wa')?.checked;
         const data = {
           name: document.getElementById('stu-name').value.trim(),
           className: document.getElementById('stu-class').value,
@@ -1052,9 +1249,18 @@
           password: document.getElementById('stu-pass').value.trim(),
           active: document.getElementById('stu-active').checked
         };
-        if (uid) { const s = db.students.find(x => x.uid === uid); if (s) Object.assign(s, data); }
-        else db.students.push({ uid: 'stu_' + Date.now(), tutorUid: tutor.uid, ...data });
+        let targetUid = uid;
+        if (uid) {
+          const s = db.students.find(x => x.uid === uid);
+          if (s) Object.assign(s, data);
+        } else {
+          targetUid = 'stu_' + Date.now();
+          db.students.push({ uid: targetUid, tutorUid: tutor.uid, ...data });
+        }
         closeModal(); persistDB(); render(); showToast(t('saveChanges') + ' ✓');
+        if (sendWA && targetUid) {
+          setTimeout(() => openWAModal('credentials', targetUid), 80);
+        }
       }
 
       function deleteStudent(uid) { db.students = db.students.filter(s => s.uid !== uid); persistDB(); render(); showToast(t('delete') + ' ✓'); }
@@ -1107,17 +1313,10 @@
         persistDB(); render(); showToast(t('saveRegister') + ' ✓');
       }
       function sendAttendanceWA(stuUid, status) {
-        const tutor = getCurrentTutor();
-        const s = db.students.find(x => x.uid === stuUid);
-        if (!s?.whatsapp) { showToast(t('noPhone'), 'error'); return; }
-        const sig = tutor?.settings?.tuitionName || db.settings.tuitionName;
-        const msg = lang === 'bn'
-          ? `নমস্কার,\nআজ (${ui.attDate}) ${s.name} ক্লাসে ${status === 'P' ? 'উপস্থিত' : 'অনুপস্থিত'} ছিল।\n— ${sig}`
-          : `Hello,\nToday (${ui.attDate}), ${s.name} was marked ${status === 'P' ? 'Present' : 'Absent'} in class.\n— ${sig}`;
-        window.open(`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+        openWAModal('attendance', stuUid, { date: ui.attDate, status });
       }
 
-      // --- EXAMS ---
+      // --- EXAMS (WITH EDIT / UPDATE MARKS & DELETE + WHATSAPP RESULT) ---
       function renderTutorExams(tutor) {
         const myExams = db.exams.filter(ex => ex.tutorUid === tutor.uid).sort((a, b) => b.date.localeCompare(a.date));
         return `<div class="px-4 pt-5 space-y-4 animate-fade-up">
@@ -1127,49 +1326,91 @@
           </div>
           ${myExams.length === 0 ? `<div class="bg-white rounded-2xl border border-dashed border-outline-warm p-8 text-center text-xs text-muted">${esc(t('noExams'))}</div>` : `
             <div class="space-y-3">${myExams.map(ex => `<div class="bg-white rounded-2xl border border-outline-warm p-4 shadow-card space-y-2">
-              <span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary text-[10px] font-bold">${esc(ex.className)} · ${esc(tSub(ex.subject))}</span>
-              <h3 class="font-bold text-ink text-base">${esc(ex.title)}</h3>
-              <div class="text-xs text-muted">${esc(ex.date)} · ${esc(t('fullMarks'))}: ${fmtNum(ex.fullMarks)}</div>
-              <div class="divide-y divide-outline-warm border-t border-outline-warm pt-1">${Object.keys(ex.marks || {}).map(sid => {
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-variant text-primary text-[10px] font-bold">${esc(ex.className)} · ${esc(tSub(ex.subject))}</span>
+                  <h3 class="font-bold text-ink text-base mt-1">${esc(ex.title)}</h3>
+                  <div class="text-xs text-muted">${esc(ex.date)} · ${esc(t('fullMarks'))}: ${fmtNum(ex.fullMarks)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="TD.openAddExamModal(null, '${ex.id}')" title="${esc(t('editExam'))}" class="w-8 h-8 rounded-xl bg-surface-low border border-outline-warm text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                  <button onclick="TD.deleteExam('${ex.id}')" title="${esc(t('delete'))}" class="w-8 h-8 rounded-xl bg-error-container text-error flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                </div>
+              </div>
+              <div class="divide-y divide-outline-warm border-t border-outline-warm pt-1">${Object.keys(ex.marks || {}).length === 0 ? `<div class="py-2 text-xs text-muted">${esc(t('enterMarks'))} — <button onclick="TD.openAddExamModal(null, '${ex.id}')" class="text-primary font-semibold underline">${esc(t('edit'))}</button></div>` : Object.keys(ex.marks || {}).map(sid => {
                 const stu = db.students.find(s => s.uid === sid); if (!stu) return '';
                 const sc = ex.marks[sid];
-                return `<div class="py-1.5 flex justify-between text-xs"><span class="font-semibold">${esc(stu.name)}</span><span class="font-mono font-bold text-primary">${fmtNum(sc)}/${fmtNum(ex.fullMarks)} (${fmtNum(Math.round((sc / ex.fullMarks) * 100))}%)</span></div>`;
+                return `<div class="py-1.5 flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold truncate">${esc(stu.name)}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-mono font-bold text-primary">${fmtNum(sc)}/${fmtNum(ex.fullMarks)} (${fmtNum(Math.round((sc / ex.fullMarks) * 100))}%)</span>
+                    <button onclick="TD.openWAModal('exam', '${sid}', { examId: '${ex.id}' })" title="${esc(t('whatsappSummary'))}" class="w-6 h-6 rounded-lg bg-success-container text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">send</span></button>
+                  </div>
+                </div>`;
               }).join('')}</div>
             </div>`).join('')}</div>`}
         </div>`;
       }
 
-      function openAddExamModal(selectedClass = null) {
+      function openAddExamModal(selectedClass = null, editExamId = null) {
         const tutor = getCurrentTutor();
         const classList = getAllClasses();
-        const cls = selectedClass && classList.includes(selectedClass) ? selectedClass : (classList[0] || 'Class 10');
+        const ex = editExamId ? db.exams.find(x => x.id === editExamId) : null;
+        const cls = selectedClass && classList.includes(selectedClass)
+          ? selectedClass
+          : (ex && classList.includes(ex.className) ? ex.className : (classList[0] || 'Class 10'));
         const students = getTutorStudents(tutor.uid).filter(s => s.className === cls);
+        const existingMarks = ex ? (ex.marks || {}) : {};
 
         openModal(`<div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-6 shadow-xl animate-fade-up max-h-[90vh] overflow-y-auto">
-          <div class="flex items-center justify-between"><h2 class="font-headline text-2xl font-bold text-ink">${esc(t('addExam'))}</h2><button onclick="TD.closeModal()" class="p-1 text-muted"><span class="material-symbols-outlined">close</span></button></div>
-          <form onsubmit="TD.saveExamMarks(event)" class="mt-4 space-y-3">
+          <div class="flex items-center justify-between"><h2 class="font-headline text-2xl font-bold text-ink">${esc(ex ? t('editExam') : t('addExam'))}</h2><button onclick="TD.closeModal()" class="p-1 text-muted"><span class="material-symbols-outlined">close</span></button></div>
+          <form onsubmit="TD.saveExamMarks(event, '${editExamId || ''}')" class="mt-4 space-y-3">
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-xs font-semibold mb-1">${esc(t('classLabel'))}</label><select id="ex-class" onchange="TD.openAddExamModal(this.value)" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm bg-white">${classList.map(c => `<option value="${esc(c)}" ${cls === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
-              <div><label class="block text-xs font-semibold mb-1">${esc(t('subject'))}</label><select id="ex-subject" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm bg-white">${GENERAL_SUBJECTS.map(sub => `<option value="${sub}">${esc(tSub(sub))}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('classLabel'))}</label><select id="ex-class" onchange="TD.openAddExamModal(this.value, '${editExamId || ''}')" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm bg-white">${classList.map(c => `<option value="${esc(c)}" ${cls === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('subject'))}</label><select id="ex-subject" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm bg-white">${GENERAL_SUBJECTS.map(sub => `<option value="${sub}" ${ex && ex.subject === sub ? 'selected' : ''}>${esc(tSub(sub))}</option>`).join('')}</select></div>
             </div>
-            <div><label class="block text-xs font-semibold mb-1">${esc(t('examTitle'))} *</label><input id="ex-title" type="text" required class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('examTitle'))} *</label><input id="ex-title" type="text" required value="${esc(ex?.title || '')}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-xs font-semibold mb-1">${esc(t('date'))}</label><input id="ex-date" type="date" value="${getTodayISO()}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
-              <div><label class="block text-xs font-semibold mb-1">${esc(t('fullMarks'))} *</label><input id="ex-full" type="number" required value="50" min="1" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('date'))}</label><input id="ex-date" type="date" value="${esc(ex?.date || getTodayISO())}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('fullMarks'))} *</label><input id="ex-full" type="number" required value="${ex ? Number(ex.fullMarks) : 50}" min="1" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
             </div>
-            <div class="space-y-1.5 max-h-40 overflow-y-auto">${students.length === 0 ? `<div class="text-xs text-muted">${esc(t('noStudents'))}</div>` : students.map(s => `<div class="flex items-center justify-between p-2 rounded-xl bg-surface-low border border-outline-warm"><span class="text-xs font-semibold">${esc(s.name)}</span><input type="number" data-stu-mark="${s.uid}" min="0" placeholder="0" class="w-20 px-2 py-1 rounded-lg border border-outline-warm bg-white text-xs text-right font-mono font-bold" /></div>`).join('')}</div>
-            <div class="flex gap-2 pt-2"><button type="button" onclick="TD.closeModal()" class="flex-1 py-2.5 rounded-full border border-outline-warm text-xs font-semibold text-muted">${esc(t('cancel'))}</button><button type="submit" class="flex-1 py-2.5 rounded-full bg-primary text-white text-xs font-semibold">${esc(t('save'))}</button></div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">${esc(t('enterMarks'))}</label>
+              <div class="space-y-1.5 max-h-48 overflow-y-auto">${students.length === 0 ? `<div class="text-xs text-muted">${esc(t('noStudents'))}</div>` : students.map(s => {
+                const curVal = existingMarks[s.uid] !== undefined ? existingMarks[s.uid] : '';
+                return `<div class="flex items-center justify-between p-2 rounded-xl bg-surface-low border border-outline-warm"><span class="text-xs font-semibold">${esc(s.name)}</span><input type="number" step="0.5" data-stu-mark="${s.uid}" min="0" value="${curVal}" placeholder="0" class="w-20 px-2 py-1 rounded-lg border border-outline-warm bg-white text-xs text-right font-mono font-bold" /></div>`;
+              }).join('')}</div>
+            </div>
+            <div class="flex gap-2 pt-2"><button type="button" onclick="TD.closeModal()" class="flex-1 py-2.5 rounded-full border border-outline-warm text-xs font-semibold text-muted">${esc(t('cancel'))}</button><button type="submit" class="flex-1 py-2.5 rounded-full bg-primary text-white text-xs font-semibold">${esc(ex ? t('saveChanges') : t('save'))}</button></div>
           </form>
         </div>`);
       }
 
-      function saveExamMarks(e) {
+      function saveExamMarks(e, editExamId = '') {
         e.preventDefault();
         const tutor = getCurrentTutor();
         const marks = {};
         document.querySelectorAll('[data-stu-mark]').forEach(inp => { if (inp.value !== '') marks[inp.getAttribute('data-stu-mark')] = Number(inp.value); });
-        db.exams.push({ id: 'ex_' + Date.now(), tutorUid: tutor.uid, className: document.getElementById('ex-class').value, subject: document.getElementById('ex-subject').value, title: document.getElementById('ex-title').value.trim(), date: document.getElementById('ex-date').value, fullMarks: Number(document.getElementById('ex-full').value) || 50, marks });
-        closeModal(); persistDB(); render(); showToast(t('marksSaved'));
+        const payload = {
+          className: document.getElementById('ex-class').value,
+          subject: document.getElementById('ex-subject').value,
+          title: document.getElementById('ex-title').value.trim(),
+          date: document.getElementById('ex-date').value,
+          fullMarks: Number(document.getElementById('ex-full').value) || 50,
+          marks
+        };
+        if (editExamId) {
+          const ex = db.exams.find(x => x.id === editExamId);
+          if (ex) Object.assign(ex, payload);
+        } else {
+          db.exams.push({ id: 'ex_' + Date.now(), tutorUid: tutor.uid, ...payload });
+        }
+        closeModal(); persistDB(); render(); showToast(editExamId ? t('examUpdated') : t('marksSaved'));
+      }
+
+      function deleteExam(examId) {
+        db.exams = db.exams.filter(x => x.id !== examId);
+        persistDB(); render(); showToast(t('delete') + ' ✓');
       }
 
       // --- MORE: SCHEDULE, FEES, HOMEWORK, SETTINGS ---
@@ -1327,11 +1568,14 @@
           </div>
           <div class="space-y-2.5">${students.length === 0 ? `<div class="bg-white rounded-2xl border border-dashed border-outline-warm p-6 text-center text-xs text-muted">${esc(t('noStudents'))}</div>` : students.map(s => {
             const rec = db.fees.find(f => f.studentUid === s.uid && f.month === ui.feeMonth);
-            const isPaid = rec && rec.status === 'paid';
+            const isPaid = !!(rec && rec.status === 'paid');
             const amt = rec ? rec.amount : (s.monthlyFee || getDefaultFee(s.className));
             return `<div class="bg-white rounded-2xl border border-outline-warm p-3.5 shadow-card flex items-center justify-between gap-2">
-              <div><div class="font-bold text-sm text-ink">${esc(s.name)} <span class="text-[11px] font-normal text-muted">(${esc(s.className)})</span></div><div class="text-xs text-muted font-mono">₹${fmtNum(amt)} ${isPaid ? `· ${esc(rec.mode)}` : ''}</div></div>
-              ${isPaid ? `<span class="px-3 py-1 rounded-full bg-success-container text-primary text-xs font-semibold">${esc(t('paid'))}</span>` : `<button onclick="TD.markStudentFeePaid('${s.uid}', '${ui.feeMonth}', ${amt})" class="px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-semibold">${esc(t('markPaid'))}</button>`}
+              <div class="min-w-0"><div class="font-bold text-sm text-ink truncate">${esc(s.name)} <span class="text-[11px] font-normal text-muted">(${esc(s.className)})</span></div><div class="text-xs text-muted font-mono">₹${fmtNum(amt)} ${isPaid ? `· ${esc(rec.mode)}` : ''}</div></div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="TD.openWAModal('fee', '${s.uid}', { month: '${ui.feeMonth}', amount: ${amt}, isPaid: ${isPaid} })" title="${esc(t('whatsappSummary'))}" class="w-8 h-8 rounded-full bg-success-container text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">send</span></button>
+                ${isPaid ? `<span class="px-3 py-1 rounded-full bg-success-container text-primary text-xs font-semibold">${esc(t('paid'))}</span>` : `<button onclick="TD.markStudentFeePaid('${s.uid}', '${ui.feeMonth}', ${amt})" class="px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-semibold">${esc(t('markPaid'))}</button>`}
+              </div>
             </div>`;
           }).join('')}</div>
           ${renderFeeStructureCard('fees')}
@@ -1375,24 +1619,87 @@
       }
       function deleteHomework(id) { db.homework = db.homework.filter(h => h.id !== id); persistDB(); render(); }
 
-      // Settings
+      // Settings (Tuition Info, Login Link, WhatsApp Templates BN/EN, Fee Structure)
       function renderTutorSettings(tutor) {
-        const s = tutor.settings || db.settings;
+        const s = getTutorSettings(tutor);
+        const tplLang = ui.settingsTplLang === 'en' ? 'en' : 'bn';
+        const curTpls = s.waTemplates[tplLang];
+
         return `<div class="space-y-4">
           <form onsubmit="TD.saveTuitionSettings(event)" class="bg-white rounded-2xl border border-outline-warm p-5 shadow-card space-y-3.5">
             <h2 class="font-headline text-xl font-bold text-ink">${esc(t('tuitionSettings'))}</h2>
-            <div><label class="block text-xs font-semibold mb-1">${esc(t('tuitionName'))}</label><input id="set-tuition" type="text" required value="${esc(s.tuitionName || '')}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
-            <div><label class="block text-xs font-semibold mb-1">${esc(t('teacherName'))}</label><input id="set-teacher" type="text" value="${esc(s.teacherName || '')}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('tuitionName'))}</label><input id="set-tuition" type="text" required value="${esc(s.tuitionName)}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('teacherName'))}</label><input id="set-teacher" type="text" value="${esc(s.teacherName)}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm" /></div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">${esc(t('loginLinkLabel'))}</label>
+              <input id="set-login-link" type="url" required value="${esc(s.loginLink)}" placeholder="${DEFAULT_LOGIN_LINK}" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">${esc(t('waDefaultLang'))}</label>
+              <select id="set-wa-lang" class="w-full px-3 py-2 rounded-xl border border-outline-warm text-sm bg-white">
+                <option value="bn" ${s.waLang === 'bn' ? 'selected' : ''}>বাংলা (Default)</option>
+                <option value="en" ${s.waLang === 'en' ? 'selected' : ''}>English</option>
+              </select>
+            </div>
             <button type="submit" class="px-5 py-2.5 rounded-full bg-success text-white text-xs font-semibold">${esc(t('save'))}</button>
           </form>
+
+          <form onsubmit="TD.saveWATemplates(event)" class="bg-white rounded-2xl border border-outline-warm p-5 shadow-card space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-lg font-bold text-ink">${esc(t('waSettingsTitle'))}</h2>
+              <div class="inline-flex p-0.5 rounded-full bg-surface-low border border-outline-warm text-xs shrink-0">
+                <button type="button" onclick="TD.ui.settingsTplLang='bn'; TD.render();" class="px-3 py-1 rounded-full font-semibold ${tplLang === 'bn' ? 'bg-primary text-white' : 'text-muted'}">বাংলা</button>
+                <button type="button" onclick="TD.ui.settingsTplLang='en'; TD.render();" class="px-3 py-1 rounded-full font-semibold ${tplLang === 'en' ? 'bg-primary text-white' : 'text-muted'}">EN</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed">Variables: <span class="font-mono">{studentName} {className} {loginId} {password} {tuitionName} {loginLink} {date} {status} {examTitle} {subject} {marks} {fullMarks} {percentage} {month} {amount}</span></p>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('waCredsTpl'))}</label><textarea id="tpl-credentials" rows="4" class="w-full rounded-xl border border-outline-warm bg-surface-low text-xs p-2.5">${esc(curTpls.credentials)}</textarea></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('waAttTpl'))}</label><textarea id="tpl-attendance" rows="3" class="w-full rounded-xl border border-outline-warm bg-surface-low text-xs p-2.5">${esc(curTpls.attendance)}</textarea></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('waExamTpl'))}</label><textarea id="tpl-exam" rows="4" class="w-full rounded-xl border border-outline-warm bg-surface-low text-xs p-2.5">${esc(curTpls.exam)}</textarea></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('waFeeTpl'))}</label><textarea id="tpl-fee" rows="3" class="w-full rounded-xl border border-outline-warm bg-surface-low text-xs p-2.5">${esc(curTpls.fee)}</textarea></div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="TD.resetWATemplates()" class="px-4 py-2 rounded-full border border-outline-warm text-xs font-semibold text-muted hover:text-error">↺ ${esc(t('resetTemplates'))}</button>
+              <button type="submit" class="flex-1 py-2 rounded-full bg-primary text-white text-xs font-semibold">${esc(t('saveChanges'))}</button>
+            </div>
+          </form>
+
           ${renderFeeStructureCard('settings')}
         </div>`;
       }
+
       function saveTuitionSettings(e) {
         e.preventDefault();
         const tutor = getCurrentTutor();
-        const updated = { tuitionName: document.getElementById('set-tuition').value.trim(), teacherName: document.getElementById('set-teacher').value.trim() };
+        const cur = getTutorSettings(tutor);
+        const updated = {
+          ...cur,
+          tuitionName: document.getElementById('set-tuition').value.trim(),
+          teacherName: document.getElementById('set-teacher').value.trim(),
+          loginLink: document.getElementById('set-login-link').value.trim() || DEFAULT_LOGIN_LINK,
+          waLang: document.getElementById('set-wa-lang').value === 'en' ? 'en' : 'bn'
+        };
         tutor.settings = updated; db.settings = updated; persistDB(); render(); showToast(t('saveChanges') + ' ✓');
+      }
+
+      function saveWATemplates(e) {
+        e.preventDefault();
+        const tutor = getCurrentTutor();
+        const cur = getTutorSettings(tutor);
+        const l = ui.settingsTplLang === 'en' ? 'en' : 'bn';
+        cur.waTemplates[l] = {
+          credentials: document.getElementById('tpl-credentials').value,
+          attendance: document.getElementById('tpl-attendance').value,
+          exam: document.getElementById('tpl-exam').value,
+          fee: document.getElementById('tpl-fee').value
+        };
+        tutor.settings = cur; db.settings = cur; persistDB(); render(); showToast(t('saveChanges') + ' ✓');
+      }
+
+      function resetWATemplates() {
+        const tutor = getCurrentTutor();
+        const cur = getTutorSettings(tutor);
+        cur.waTemplates = cloneDefaultTemplates();
+        tutor.settings = cur; db.settings = cur; persistDB(); render(); showToast('Reset ✓');
       }
 
       /***********************************************************************
@@ -1910,8 +2217,11 @@
 
       function shareTestScoreWA(earned, total, subO = null, chapO = null) {
         const stu = getCurrentStudent();
+        const tutor = db.tutors.find(x => x.uid === stu?.tutorUid);
+        const st = getTutorSettings(tutor);
         const subName = subO || WBBSE_SYLLABUS[ui.qbClass]?.[ui.qbSubject]?.title?.[lang] || ui.qbSubject;
-        const msg = `TutorDesk Self Practice Test\nStudent: ${stu?.name || ''}\nSubject: ${subName} (Ch ${chapO || ui.qbChapter})\nScore: ${earned}/${total} (${total ? Math.round((earned / total) * 100) : 0}%)`;
+        const link = st.loginLink || DEFAULT_LOGIN_LINK;
+        const msg = `TutorDesk Self Practice Test\nStudent: ${stu?.name || ''}\nSubject: ${subName} (Ch ${chapO || ui.qbChapter})\nScore: ${earned}/${total} (${total ? Math.round((earned / total) * 100) : 0}%)\n\nLogin Link: ${link}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
       }
 
@@ -2117,13 +2427,14 @@
 
       window.TD = {
         ui, render, setLanguage, closeModal, generateRandomPassword, getDefaultFee, goBack,
+        openWAModal, switchWAModalLang, copyWAModalMessage, sendWAModalMessage,
         selectLoginRole, togglePassVisibility, handleLogin, logout,
         setAdminTab, openTutorModal, saveTutor, deleteTutor,
         setTutorTab, setTutorMoreTab, openStudentModal, saveStudent, deleteStudent,
-        markAttendance, markAllPresent, sendAttendanceWA, openAddExamModal, saveExamMarks,
+        markAttendance, markAllPresent, sendAttendanceWA, openAddExamModal, saveExamMarks, deleteExam,
         openAddScheduleModal, toggleScheduleSubject, addCustomScheduleSubject, saveScheduleSlot, deleteScheduleSlot,
         updateSingleClassFee, deleteClassFee, addClassFeeEntry, markStudentFeePaid,
-        saveHomework, deleteHomework, saveTuitionSettings,
+        saveHomework, deleteHomework, saveTuitionSettings, saveWATemplates, resetWATemplates,
         setQBView, openQBSubjects, openQBChapters, openQBQuestions, toggleRevealAnswer,
         openManageChaptersModal, saveChapterItem, deleteChapterItem, resetDefaultChapters,
         toggleQBPrintMode, toggleQBSelect, selectAllChapterQuestions, executePrintPaper,
